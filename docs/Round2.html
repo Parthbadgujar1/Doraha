@@ -54,8 +54,8 @@ input[type=url]{width:100%;margin:6px 0 10px}button{background:#174b40;color:#ff
 <body>
 <div id="controls"><h2>Prepare your Round 2 PDF</h2>
 <p>Open this file in a desktop browser with the extracted folders intact. Add the two public links. Click the team roles, verification note or disclosure to edit them. Check the claims and keep the text short enough for three pages. Edits last until you close or refresh this page.</p>
-<label>Public project URL<input type="url" id="app" placeholder="https://your-service.up.railway.app"></label>
-<label>Public repository URL<input type="url" id="repo" placeholder="https://github.com/owner/repository"></label>
+<label>Public project URL<input type="url" id="app" value="https://doraha-production.up.railway.app/" placeholder="https://your-service.up.railway.app"></label>
+<label>Public repository URL<input type="url" id="repo" value="https://github.com/Parthbadgujar1/Doraha" placeholder="https://github.com/owner/repository"></label>
 <label><input type="checkbox" id="checked"> I tested both links in a signed-out browser and checked the team contributions.</label>
 <div><button id="export">Print or save final PDF</button><span id="status" role="status"></span></div>
 <p>Choose A4 at 100% scale with background graphics enabled and browser headers and footers disabled.</p></div>
@@ -67,7 +67,7 @@ input[type=url]{width:100%;margin:6px 0 10px}button{background:#174b40;color:#ff
 <div class="links"><b>Working project</b><a id="appLink">Awaiting the public deployment URL</a><b>Source code</b><a id="repoLink">Awaiting the repository URL</a></div>
 <figure><img src="workspace.png" alt="Guest workspace with a guided tour, project type selector and client request field"></figure>
 <h2>Try it without an account</h2>
-<div class="steps"><p><b>01 &nbsp; Review</b>Open Guide and start the guided tour. Highlight the bakery’s menu request.</p><p><b>02 &nbsp; Compare</b>Check the ordering row. Compare a shop visit, WhatsApp and online checkout.</p><p><b>03 &nbsp; Ask client</b>Choose Try sample reply. The client picks WhatsApp. No message is sent.</p><p><b>04 &nbsp; Brief</b>Check the updated draft. Finish the tour and choose Review request to start your own brief.</p></div>
+<div class="steps"><p><b>01 &nbsp; Review</b>Select Start guided tour. Highlight the bakery’s menu request.</p><p><b>02 &nbsp; Compare</b>Check the ordering row. Compare a shop visit, WhatsApp and online checkout.</p><p><b>03 &nbsp; Ask client</b>Choose Try sample reply. The client picks WhatsApp. No message is sent.</p><p><b>04 &nbsp; Brief</b>Check the updated draft. Finish the tour and choose Review request to start your own brief.</p></div>
 <footer><span>Parth Mahendra Badgujar &nbsp; · &nbsp; Anshul Prashant Dahake</span><b><span class="draft">Draft &nbsp; · &nbsp; </span>01 / 03</b></footer>
 </section>
 
@@ -78,12 +78,12 @@ input[type=url]{width:100%;margin:6px 0 10px}button{background:#174b40;color:#ff
 <div class="three"><div><h3>Confirmed</h3><p>The bakery needs a website, menu and contact form. The client supplies photos.</p></div><div><h3>Unclear</h3><p>“Modern” needs a visual direction. “ASAP” needs an agreed launch date.</p></div><div><h3>Missing</h3><p>The client never said how orders should work. The options span 30 hours.</p></div></div>
 <h2>Three possible scopes</h2>
 <div class="three"><div><h3>Lean &nbsp; / &nbsp; 6 h</h3><p>One page with a menu. Customers visit the shop.</p></div><div><h3>Standard &nbsp; / &nbsp; 43 h</h3><p>Three to five pages and a WhatsApp ordering button.</p></div><div><h3>Ambitious &nbsp; / &nbsp; 84 h</h3><p>A larger website with a cart and online payment.</p></div></div>
-<p class="small" style="margin-top:8px">Totals use editable defaults across nine estimated decisions. Additional follow-ups have no price attached. They illustrate possible scopes. The client still chooses what belongs in the brief.</p>
-<h2>What the build delivers</h2>
+<p class="small" style="margin-top:8px">Totals use editable defaults across nine estimated decisions. Additional follow-ups have no price attached. These are partial estimates. The client chooses the scope.</p>
+<h2>From the client’s words to a handoff</h2>
 <div class="row"><b>Review</b><p>Website, design, app and general templates. Individual work items, source quotes, client inputs and exclusions. Existing tools prompt questions about reuse.</p></div>
 <div class="row"><b>Client decisions</b><p>Up to three prioritised questions, a client summary and choice cards. Optional ideas stay out of scope until approved. Replies update the draft.</p></div>
 <div class="row"><b>Editable handoff</b><p>Saved edits, deliverable checkboxes and client questions. Copy the full brief, export Markdown, print a PDF or transfer the project as JSON.</p></div>
-<div class="row"><b>Team workspace</b><p>Assign confirmed work with source quotes, inputs, open decisions and suggested checks. Teammates can filter their tasks and copy a handoff.</p></div>
+<div class="row"><b>Team mode · local</b><p>Assign confirmed work with source quotes, inputs, open decisions and suggested checks. Teammates can filter their tasks and copy a handoff.</p></div>
 <div class="note"><h3>What if the client changes their mind?</h3><p class="small">Switching from WhatsApp ordering (4 h) to a cart and online payment (30 h) adds 26 hours. At ₹500 per hour that is ₹13,000. A newly requested blog stays unpriced for review.</p></div>
 <footer><span>Illustrative example &nbsp; · &nbsp; Local analysis</span><b><span class="draft">Draft &nbsp; · &nbsp; </span>02 / 03</b></footer>
 </section>
@@ -92,17 +92,17 @@ input[type=url]{width:100%;margin:6px 0 10px}button{background:#174b40;color:#ff
 <div class="kicker">Technical decisions</div>
 <h1>How Doraha checks a request</h1>
 <div class="path"><span>Masked message</span><i>→</i><span>Rules + optional AI</span><i>→</i><span>Evidence review</span><i>→</i><span>Choices and brief</span></div>
-<p>Hand-written rules extract source phrases and rank decisions. Optional Gemini, Groq or compatible models suggest scenarios and extra questions. Model responses are validated. People approve new AI questions before sharing.</p>
+<p>Rules match source phrases and rank open decisions by priority and effort spread. Optional Gemini, Groq or compatible models suggest scenarios and extra questions. Model responses are validated. People approve new AI questions before sharing.</p>
 <h2>Changes from Round 1</h2>
 <div class="row"><b>Implementation</b><p>Node.js 24, browser JavaScript and Node tests replace the planned Next.js stack. Shared rules let guests work without a model key.</p></div>
-<div class="row"><b>Deployment</b><p>Railway replaces Vercel. Docker runs one Node service. SQLite stores team history on a volume. Server-sent events deliver updates.</p></div>
-<div class="row"><b>Verification</b><p contenteditable="true">36 automated tests passed locally. Chromium checks covered greeting removal, mobile use, client replies and assignments across two accounts. AI replies were simulated. Live hosting, email and Slack remain unverified.</p></div>
+<div class="row"><b>Deployment</b><p>Railway replaces Vercel. Docker runs one Node service. The live demo runs in guest mode. Team mode needs a persistent SQLite volume. Server-sent events deliver updates.</p></div>
+<div class="row"><b>Verification</b><p contenteditable="true">The Railway tour produced the WhatsApp brief. Local v3.1 adds request editing and inline custom answers. It passed 38 tests and Chromium checks. These edits await deployment. Live AI, email and Slack were not tested.</p></div>
 <h2>Three improvements for Round 3</h2>
 <div class="milestone"><b>01</b><div><h3>Understand replies written in ordinary language</h3><p>Quote the client’s reply next to each suggested change. Apply only approved edits.</p></div></div>
 <div class="milestone"><b>02</b><div><h3>Import project messages and documents</h3><p>Link each extracted statement to its page in a text PDF or its original chat message.</p></div></div>
 <div class="milestone"><b>03</b><div><h3>Calibrate estimates using completed projects</h3><p>Record hours per decision and show the median for similar past work with the sample count. Keep editable defaults where evidence is sparse.</p></div></div>
 <h2>Team and disclosure</h2>
-<p class="small" contenteditable="true"><b>Parth Mahendra Badgujar</b> leads AI and backend work. <b>Anshul Prashant Dahake</b> leads frontend and research. The first version was created on 25 December 2026, before Round 2 opened. Claude generated much of the original code. ChatGPT / Codex assisted with the revised code, tests, deployment configuration and documentation. External user testing is pending.</p>
+<p class="small" contenteditable="true"><b>Parth Mahendra Badgujar</b> leads AI and backend work. <b>Anshul Prashant Dahake</b> leads frontend and research. Work began on 25 December 2026, before Round 2 opened. Claude generated much of the original code. ChatGPT / Codex assisted with the revised code, tests, deployment configuration and documentation. External user testing is pending.</p>
 <footer><span>HackTheFuture &nbsp; · &nbsp; BriefReady</span><b><span class="draft">Draft &nbsp; · &nbsp; </span>03 / 03</b></footer>
 </section>
 <script>
@@ -123,6 +123,7 @@ function update(){
  return complete
 }
 for(const id of ['app','repo','checked'])get(id).oninput=update
+update()
 get('export').onclick=()=>{
  if(!update()){get('status').textContent='Add both HTTPS links and verify them first.';return}
  for(const sheet of document.querySelectorAll('.sheet')){
