@@ -1844,3 +1844,64 @@ details.point {
 .fact-label::first-letter {
   text-transform: uppercase;
 }
+.request-edit,
+.custom-answer,
+.inline-choice {
+  min-width: 0;
+  display: grid;
+  gap: 8px;
+  grid-template-columns: minmax(0, 1fr);
+}
+#source-editor {
+  margin: 10px 0;
+}
+.inline-choice select,
+.inline-choice textarea,
+.request-edit textarea {
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+}
+.custom-answer button {
+  justify-self: start;
+}
+.reason-wrap,
+.dec,
+.answer-line,
+.line > *,
+.grid-title > *,
+.panel,
+.split > * {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.reason-wrap,
+.dec,
+#source-editor {
+  overflow-anchor: none;
+}
+@media (max-width: 900px) {
+  .review-grid .sticky {
+    position: static;
+    max-height: none;
+    overflow: visible;
+  }
+  .line,
+  .grid-title {
+    flex-wrap: wrap;
+  }
+  input,
+  select,
+  textarea {
+    max-width: 100%;
+    font-size: 16px;
+  }
+  .custom-answer button,
+  .request-edit button,
+  #source-editor button {
+    min-height: 44px;
+  }
+}
+[hidden] {
+  display: none !important;
+}

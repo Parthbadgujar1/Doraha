@@ -926,3 +926,20 @@ export function walkthrough(s) {
     return 'The designer checks the supplied assets, shares a first direction and prepares the approved formats. Confirm revision limits and who signs off.';
   return '';
 }
+
+// A new message can reverse an earlier decision even when the question is identical.
+export function revise(old, analysis) {
+  const next = { ...old, used: '', warning: '', ...analysis, stage: 'New' };
+  delete next.later;
+  delete next.impact;
+  for (const p of next.points) {
+    const prior = old.points.find((x) => x.quote === p.quote && x.kind === p.kind && x.text === p.text);
+    if (prior?.done && p.status === 'Confirmed') p.done = true;
+  }
+  for (const p of old.points.filter((x) => x.source === 'Added by team' && x.text.trim())) {
+    next.points.push({ ...p, status: 'Unclear', done: false });
+  }
+  if (!validProject(next))
+    throw Error('This revision is too large. Export a copy before reducing the request.');
+  return next;
+}
