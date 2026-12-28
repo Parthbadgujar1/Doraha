@@ -1,0 +1,18 @@
+{
+  "name": "doraha",
+  "version": "3.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Evidence-backed project briefs and client scope decisions",
+  "scripts": {
+    "start": "node --env-file-if-exists=.env server.js",
+    "dev": "node --watch --env-file-if-exists=.env server.js",
+    "test": "node --test",
+    "check": "node --env-file-if-exists=.env check.js",
+    "smoke": "node scripts/smoke.js",
+    "verify": "npm test && npm run smoke"
+  },
+  "engines": {
+    "node": ">=24.2"
+  }
+}

@@ -1,0 +1,135 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Doraha · AEGIX · Round 2</title>
+<style>
+@font-face{font-family:DM;src:url(../public/fonts/dm-sans.woff2);font-weight:100 1000}
+@font-face{font-family:Fraunces;src:url(../public/fonts/fraunces.woff2);font-weight:100 900}
+*{box-sizing:border-box;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+body{margin:0;color:#123d35;font:10.6pt/1.45 DM,Arial,sans-serif;background:#e3e8e1}
+.sheet{background:#fcfbf6;position:relative;width:210mm;height:296.8mm;padding:13mm 15mm;margin:16px auto;break-after:page}
+.sheet:last-of-type{break-after:auto}
+.head,footer,.two,.three,.path,.steps{display:flex;align-items:center;justify-content:space-between;gap:14px}
+.two>*,.three>*,.steps>*{flex:1;min-width:0}
+.head,footer{padding-bottom:10px;border-bottom:1px solid #cbd6cc;color:#42605a;font-size:9pt;letter-spacing:.02em}
+.brand{font:600 18pt Fraunces;letter-spacing:-.04em;color:#153c35;display:flex;align-items:center;gap:8px}
+.brand img{width:27px}
+footer{position:absolute;bottom:11mm;left:15mm;right:15mm;border:0;border-top:1px solid #cbd6cc;padding:10px 0 0}
+.kicker{color:#ae431d;text-transform:uppercase;margin:23px 0 8px;letter-spacing:.13em;font-size:9pt;font-weight:750}
+h1,h2,h3,p,figure{margin:0}
+h1,h2{font:540 30pt/1.09 Fraunces;letter-spacing:-.042em}
+h1{font-size:33pt}
+h2{font-size:19pt;margin:19px 0 9px}
+h3{font-size:11pt;line-height:1.4;margin:0 0 4px}
+p{color:#34534b}
+.lede{font-size:12pt;line-height:1.42;margin:10px 0 16px}
+.links{display:grid;grid-template-columns:128px 1fr;background:#164b40;border-radius:12px;padding:11px 18px;margin:14px 0;gap:6px;font-size:10.4pt;color:#fff}
+a{color:#fff2ce;overflow-wrap:anywhere}
+figure{width:87%;border:1px solid #dbe4d8;border-radius:12px;overflow:hidden;line-height:0;margin:14px auto}
+figure img{width:100%;display:block}
+.two,.three{align-items:stretch;gap:11px}
+.two>div,.three>div,.note,.milestone{padding:14px 16px;background:#e5efe7;border-radius:12px}
+.two>div+div,.three>div+div{background:#f9ead6}
+.three>div:last-child{background:#e8edf5}
+.note{margin:14px 0}
+.two p,.three p,.small{font-size:9.9pt}
+.steps{align-items:start;gap:18px;margin-top:12px}
+.steps b{display:block;color:#b1461f;margin-bottom:4px}
+.steps p{font-size:10pt}
+.quote{font:485 14pt/1.45 Fraunces;color:#173f36}
+.path{background:#123f36;color:#fff;border-radius:12px;padding:14px 18px;gap:8px;margin:14px 0;font-size:9.9pt;font-weight:600}
+.path i{font-size:14pt;color:#ffb78e}
+.row{display:grid;grid-template-columns:145px 1fr;gap:10px;padding:10px 0;border-top:1px solid #d7e0d5}
+.row p{font-size:10.2pt}
+.sheet:last-of-type .row{padding:8px 0}.sheet:last-of-type h2{margin-top:14px}.milestone{display:grid;grid-template-columns:35px 1fr;gap:11px;margin-bottom:9px;padding:10px 15px}
+.milestone b{font:530 18pt Fraunces;color:#15634e}
+.milestone p{font-size:10pt}
+.milestone h3{margin:0 0 2px}
+#controls{width:min(94%,790px);border-radius:18px;margin:20px auto;padding:24px;background:white}
+input,button{font:inherit;padding:10px 12px;border-radius:8px;border:1px solid #bfcec5}
+input[type=url]{width:100%;margin:6px 0 10px}button{background:#174b40;color:#fff;cursor:pointer;margin:12px 12px 0 0}
+#controls p{margin:8px 0}
+[contenteditable]:hover{outline:1px dotted #b96540}
+[contenteditable]:focus{outline:2px solid #cb7729}
+@page{size:A4;margin:0}
+@media print{body{background:white}.sheet{margin:0}#controls{display:none}*[contenteditable]{outline:none!important}}
+</style></head>
+<body>
+<div id="controls"><h2>Prepare your Round 2 PDF</h2>
+<p>Open this file in a desktop browser with the extracted folders intact. Add the two public links. Click the team roles, verification note or disclosure to edit them. Check the claims and keep the text short enough for three pages. Edits last until you close or refresh this page.</p>
+<label>Public project URL<input type="url" id="app" placeholder="https://your-service.up.railway.app"></label>
+<label>Public repository URL<input type="url" id="repo" placeholder="https://github.com/owner/repository"></label>
+<label><input type="checkbox" id="checked"> I tested both links in a signed-out browser and checked the team contributions.</label>
+<div><button id="export">Print or save final PDF</button><span id="status" role="status"></span></div>
+<p>Choose A4 at 100% scale with background graphics enabled and browser headers and footers disabled.</p></div>
+
+<section class="sheet"><div class="head"><div class="brand"><img src="../public/icon.svg" alt="">Doraha</div><b>HackTheFuture &nbsp; / &nbsp; Round 2 &nbsp; / &nbsp; The Build</b></div>
+<div class="kicker">Team AEGIX &nbsp; · &nbsp; BriefReady</div>
+<h1>What does “a bakery website”<br>actually include?</h1>
+<p class="lede">A menu, a WhatsApp button and a full checkout require different amounts of work. Doraha helps freelancers turn a client message into a brief both sides can review.</p>
+<div class="links"><b>Working project</b><a id="appLink">Awaiting the public deployment URL</a><b>Source code</b><a id="repoLink">Awaiting the repository URL</a></div>
+<figure><img src="workspace.png" alt="Guest workspace with a guided tour, project type selector and client request field"></figure>
+<h2>Try it without an account</h2>
+<div class="steps"><p><b>01 &nbsp; Review</b>Open Guide and start the guided tour. Highlight the bakery’s menu request.</p><p><b>02 &nbsp; Compare</b>Check the ordering row. Compare a shop visit, WhatsApp and online checkout.</p><p><b>03 &nbsp; Ask client</b>Choose Try sample reply. The client picks WhatsApp. No message is sent.</p><p><b>04 &nbsp; Brief</b>Check the updated draft. Finish the tour and choose Review request to start your own brief.</p></div>
+<footer><span>Parth Mahendra Badgujar &nbsp; · &nbsp; Anshul Prashant Dahake</span><b><span class="draft">Draft &nbsp; · &nbsp; </span>01 / 03</b></footer>
+</section>
+
+<section class="sheet"><div class="head"><div class="brand"><img src="../public/icon.svg" alt="">Doraha</div><b>Team AEGIX &nbsp; / &nbsp; Product walkthrough</b></div>
+<div class="kicker">A worked example</div>
+<h1>Find the costliest open question.</h1>
+<div class="note"><p class="quote">“Need a modern website for my bakery ASAP. It should have a menu and a contact form. I will send photos.”</p></div>
+<div class="three"><div><h3>Confirmed</h3><p>The bakery needs a website, menu and contact form. The client supplies photos.</p></div><div><h3>Unclear</h3><p>“Modern” needs a visual direction. “ASAP” needs an agreed launch date.</p></div><div><h3>Missing</h3><p>The client never said how orders should work. The options span 30 hours.</p></div></div>
+<h2>Three possible scopes</h2>
+<div class="three"><div><h3>Lean &nbsp; / &nbsp; 6 h</h3><p>One page with a menu. Customers visit the shop.</p></div><div><h3>Standard &nbsp; / &nbsp; 43 h</h3><p>Three to five pages and a WhatsApp ordering button.</p></div><div><h3>Ambitious &nbsp; / &nbsp; 84 h</h3><p>A larger website with a cart and online payment.</p></div></div>
+<p class="small" style="margin-top:8px">Totals use editable defaults across nine estimated decisions. Additional follow-ups have no price attached. They illustrate possible scopes. The client still chooses what belongs in the brief.</p>
+<h2>What the build delivers</h2>
+<div class="row"><b>Review</b><p>Website, design, app and general templates. Individual work items, source quotes, client inputs and exclusions. Existing tools prompt questions about reuse.</p></div>
+<div class="row"><b>Client decisions</b><p>Up to three prioritised questions, a client summary and choice cards. Optional ideas stay out of scope until approved. Replies update the draft.</p></div>
+<div class="row"><b>Editable handoff</b><p>Saved edits, deliverable checkboxes and client questions. Copy the full brief, export Markdown, print a PDF or transfer the project as JSON.</p></div>
+<div class="row"><b>Team workspace</b><p>Assign confirmed work with source quotes, inputs, open decisions and suggested checks. Teammates can filter their tasks and copy a handoff.</p></div>
+<div class="note"><h3>What if the client changes their mind?</h3><p class="small">Switching from WhatsApp ordering (4 h) to a cart and online payment (30 h) adds 26 hours. At ₹500 per hour that is ₹13,000. A newly requested blog stays unpriced for review.</p></div>
+<footer><span>Illustrative example &nbsp; · &nbsp; Local analysis</span><b><span class="draft">Draft &nbsp; · &nbsp; </span>02 / 03</b></footer>
+</section>
+
+<section class="sheet"><div class="head"><div class="brand"><img src="../public/icon.svg" alt="">Doraha</div><b>Team AEGIX &nbsp; / &nbsp; Implementation</b></div>
+<div class="kicker">Technical decisions</div>
+<h1>How Doraha checks a request</h1>
+<div class="path"><span>Masked message</span><i>→</i><span>Rules + optional AI</span><i>→</i><span>Evidence review</span><i>→</i><span>Choices and brief</span></div>
+<p>Hand-written rules extract source phrases and rank decisions. Optional Gemini, Groq or compatible models suggest scenarios and extra questions. Model responses are validated. People approve new AI questions before sharing.</p>
+<h2>Changes from Round 1</h2>
+<div class="row"><b>Implementation</b><p>Node.js 24, browser JavaScript and Node tests replace the planned Next.js stack. Shared rules let guests work without a model key.</p></div>
+<div class="row"><b>Deployment</b><p>Railway replaces Vercel. Docker runs one Node service. SQLite stores team history on a volume. Server-sent events deliver updates.</p></div>
+<div class="row"><b>Verification</b><p contenteditable="true">36 automated tests passed locally. Chromium checks covered greeting removal, mobile use, client replies and assignments across two accounts. AI replies were simulated. Live hosting, email and Slack remain unverified.</p></div>
+<h2>Three improvements for Round 3</h2>
+<div class="milestone"><b>01</b><div><h3>Understand replies written in ordinary language</h3><p>Quote the client’s reply next to each suggested change. Apply only approved edits.</p></div></div>
+<div class="milestone"><b>02</b><div><h3>Import project messages and documents</h3><p>Link each extracted statement to its page in a text PDF or its original chat message.</p></div></div>
+<div class="milestone"><b>03</b><div><h3>Calibrate estimates using completed projects</h3><p>Record hours per decision and show the median for similar past work with the sample count. Keep editable defaults where evidence is sparse.</p></div></div>
+<h2>Team and disclosure</h2>
+<p class="small" contenteditable="true"><b>Parth Mahendra Badgujar</b> leads AI and backend work. <b>Anshul Prashant Dahake</b> leads frontend and research. The first version was created on 25 December 2026, before Round 2 opened. Claude generated much of the original code. ChatGPT / Codex assisted with the revised code, tests, deployment configuration and documentation. External user testing is pending.</p>
+<footer><span>HackTheFuture &nbsp; · &nbsp; BriefReady</span><b><span class="draft">Draft &nbsp; · &nbsp; </span>03 / 03</b></footer>
+</section>
+<script>
+const get=id=>document.getElementById(id)
+function update(){
+ let valid=true
+ for(const id of ['app','repo']){
+  const x=get(id+'Link');const raw=get(id).value.trim()
+  x.removeAttribute('href')
+  try{
+   const u=new URL(raw)
+   if(u.protocol!=='https:'||u.username||u.password||['localhost','127.0.0.1'].includes(u.hostname))throw Error()
+   x.href=u.href;x.textContent=u.href
+  }catch{valid=false;x.textContent=id==='app'?'Awaiting the public deployment URL':'Awaiting the repository URL'}
+ }
+ const complete=valid&&get('checked').checked
+ document.querySelectorAll('.draft').forEach(el=>el.hidden=complete?true:false)
+ return complete
+}
+for(const id of ['app','repo','checked'])get(id).oninput=update
+get('export').onclick=()=>{
+ if(!update()){get('status').textContent='Add both HTTPS links and verify them first.';return}
+ for(const sheet of document.querySelectorAll('.sheet')){
+  if(sheet.querySelector('footer').getBoundingClientRect().top<=sheet.querySelector('footer').previousElementSibling.getBoundingClientRect().bottom+4){
+   get('status').textContent='Shorten the text or links to fit the pages.';return
+  }
+ }
+ window.print()
+}
+</script></body></html>

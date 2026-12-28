@@ -1,0 +1,8 @@
+*
+!package.json
+!package-lock.json
+!*.js
+!public/
+!public/**
+!scripts/
+!scripts/smoke.js
