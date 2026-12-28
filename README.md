@@ -4,6 +4,8 @@
 
 Turn a vague client message into a scope you can discuss. Doraha shows the phrases behind the proposed work, compares three versions of the project and asks up to three questions at a time about the work, tools and trade-offs that matter most.
 
+[Try Doraha on Railway](https://doraha-production.up.railway.app/) · [Round 2 PDF](https://drive.google.com/file/d/1FGngL752O0txgxeTrxIORVx8hAom3A8J/view) · [Deployment guide](RAILWAY.md)
+
 ![Doraha guest workspace](docs/workspace.png)
 
 ## Start in under a minute
@@ -113,5 +115,11 @@ Open [the Round 2 document editor](docs/Round2.html) in a browser from the extra
 
 Bundled DM Sans and Fraunces font files are distributed with their SIL Open Font License texts in public/fonts.
 
-#   D o r a h a  
- 
+
+## Editing a saved request in v3.1
+
+Open **Projects → Edit request** or use **Review → Edit request**. Choose **Export original** for a backup before changing the source. **Cancel** leaves the project alone. **Save changes** keeps the same project ID and runs the original analysis mode again. Changing the wording resets decisions, point reviews, estimates and stage. Recheck your tasks and any hand-edited brief text. Existing team reply links expire. Guest links are self-contained and cannot be revoked.
+
+Choose **Answer → Other** to write up to 240 characters. Select **Save answer**. New custom options need an estimate. Reopen **All decisions & estimates** to change an answer or reset it to **To be confirmed**. **Next questions** refreshes the short list. Deleting a team project affects everyone and removes history.
+
+After deployment, verify **Edit request** is visible after opening an example. See [the Railway guide](RAILWAY.md) for team storage.

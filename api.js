@@ -363,9 +363,12 @@ export async function api(req, res, path, ip, limited, send) {
         throw Error('Invalid project. Check its content and try again.');
       if (!old && data.v != null)
         return (fail(409, 'Project was removed. Export your copy before leaving.'), true);
+      const previous = old && JSON.parse(old.data);
+      const revised = previous && previous.text !== data.text;
+      data.requestChangedAt = revised ? now() : previous?.requestChangedAt;
       const keepOld = () => {
         const last = one('select at from history where team=? and project=? order by id desc', u.team, id);
-        if (old && (!last || Date.now() - Date.parse(last.at) > 60000)) {
+        if (old && (revised || !last || Date.now() - Date.parse(last.at) > 60000)) {
           run(
             'insert into history(team,project,data,name,at) values(?,?,?,?,?)',
             u.team,
@@ -386,6 +389,8 @@ export async function api(req, res, path, ip, limited, send) {
       if (old && old.v !== data.v)
         return (fail(409, 'A teammate saved first. Their version is now shown.'), true);
       keepOld();
+      if (revised)
+        run('update projects set share=null,client_email=null where team=? and id=?', u.team, id);
       const v = (old?.v || 0) + 1;
       run(
         'insert into projects(team,id,data,v) values(?,?,?,?) on conflict(team,id) do update set data=excluded.data,v=excluded.v',
@@ -448,9 +453,10 @@ export async function api(req, res, path, ip, limited, send) {
             id,
           ),
           replies: all(
-            'select id,name,answers,at from replies where team=? and project=? order by id',
+            'select id,name,answers,at from replies where team=? and project=? and at>=? order by id',
             u.team,
             id,
+            JSON.parse(p.data).requestChangedAt || '',
           ),
         }),
         true

@@ -99,7 +99,11 @@ test('accounts, shared projects, sign-off and manual mode', async (t) => {
     (await (await call('/api/projects/1/comments', { text: 'Looks good' }, b)).json()).replies.length,
     1,
   );
+  const pending = await (await call('/api/projects/1/share', { questions }, a)).json();
+  assert.ok(pending.token);
   await call('/api/projects', { data: { ...project, v: 1, text: 'changed' } }, a);
+  assert.equal((await call('/api/share/' + pending.token)).status, 404);
+  assert.equal((await (await call('/api/projects/1/comments', null, b)).json()).replies.length, 0);
   assert.equal((await (await call('/api/projects/1/history', null, b)).json()).length, 1);
   await call('/api/projects/1/comments', { text: 'Why?', decision: 'orders' }, a);
   assert.ok(
@@ -530,4 +534,24 @@ test('changing integration scope invalidates the old assigned task', () => {
   assert.equal(taskContext(s, old).removed, true);
   assert.equal(makeTasks(s), 1);
   assert.equal(s.tasks.at(-1).who, undefined);
+});
+test('request revision retains identity and matching progress but resets approvals', () => {
+  const old = { id: 32, v: 2, stage: 'Agreed', text: T, ...L.analyse(T), impact: 'old' };
+  old.points[0].done = true;
+  const text = T + ' Include a menu.';
+  const revised = L.revise(old, { text, ...L.analyse(text) });
+  assert.equal(revised.id, 32);
+  assert.equal(revised.v, 2);
+  assert.equal(revised.stage, 'New');
+  assert.equal(revised.impact, undefined);
+  assert.equal(revised.points[0].done, true);
+  assert.equal(old.stage, 'Agreed');
+});
+test('free text preserves punctuation and stays unpriced until estimated', () => {
+  const { decisions } = L.analyse('Need a website for my bakery.');
+  const d = decisions.find((x) => x.id === 'orders');
+  const value = 'Call first; pickup = 3 pm & later';
+  L.applyReply(decisions, L.replyCode({ orders: '~' + value }));
+  assert.equal(d.o[d.choice][0], value);
+  assert.equal(L.priced(d), false);
 });
