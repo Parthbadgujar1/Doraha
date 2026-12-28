@@ -185,6 +185,7 @@ function utilities(client = false) {
 }
 function openProject(p, section = 'Review', replace = false) {
   S = p;
+  resetQuestions();
 
   const allowed =
     steps.includes(section) ||
@@ -430,11 +431,25 @@ function projects() {
           ),
           box(
             'line',
+            btn(
+              'Edit request',
+              () => {
+                openProject(p, 'Review');
+                document.querySelector('#source-editor button')?.click();
+              },
+              'alt mini',
+            ),
             btn('Export', () => exportFile(p), 'alt mini'),
             btn(
               'Delete',
               async () => {
-                if (confirm('Remove this project from this browser?')) {
+                if (
+                  confirm(
+                    T.me
+                      ? 'Delete this project and its history for the whole team?'
+                      : 'Remove this project from this browser?',
+                  )
+                ) {
                   await M.remove(p.id);
                   projects();
                 }
@@ -501,6 +516,92 @@ function copyClient() {
   )
     return copy(L.clientNote(S));
 }
+let quickIds, decisionIds;
+const expanded = new Set(),
+  drafts = new Map();
+function resetQuestions() {
+  quickIds = decisionIds = null;
+  expanded.clear();
+  drafts.clear();
+}
+function inPlace(id, fn) {
+  const top = $(id)?.getBoundingClientRect().top;
+  fn();
+  const row = $(id);
+  if (row && top != null)
+    window.scrollBy({ top: row.getBoundingClientRect().top - top, behavior: 'instant' });
+}
+function editRequest(original) {
+  const project = S;
+  const area = field(
+    'Edit client request',
+    el('textarea', { rows: 6, maxLength: 5000, value: project.text }),
+  );
+  const error = text('', 'warn');
+  error.hidden = true;
+  const saveEdit = btn('Save changes', async () => {
+    error.hidden = true;
+    if (!L.hasContent(area.value) || area.value.length > 5000) {
+      error.textContent = 'Describe what the client needs in up to 5,000 characters.';
+      error.hidden = false;
+      return;
+    }
+    if (L.mask(area.value.trim()) === project.text) return close();
+    saveEdit.disabled = area.disabled = true;
+    try {
+      if (!(await M.flush(project.id))) throw Error('Resolve the previous save before editing.');
+      const result = await analyze(area.value, project.type, project.mode);
+      if (project !== S || !editor.isConnected || editor.hidden) return;
+      const revision = L.revise(project, result);
+      Object.assign(project, revision);
+      resetQuestions();
+      inPlace('source-editor', redraw);
+    } catch (e) {
+      error.textContent = e.message;
+      error.hidden = false;
+    } finally {
+      saveEdit.disabled = area.disabled = false;
+    }
+  });
+  const close = () => {
+    editor.hidden = true;
+    original.hidden = false;
+    start.hidden = false;
+    start.focus({ preventScroll: true });
+  };
+  const start = btn(
+    'Edit request',
+    () => {
+      area.value = project.text;
+      error.hidden = true;
+      editor.hidden = false;
+      original.hidden = true;
+      start.hidden = true;
+      area.focus({ preventScroll: true });
+    },
+    'alt mini',
+  );
+  const editor = box(
+    'request-edit',
+    area,
+    text(
+      'Saving runs analysis again and resets decisions, estimates, reviewed points and stage. Tasks and brief edits stay for review. Team client links expire.',
+      'sub',
+    ),
+    project.mode === 'ai'
+      ? text('AI mode sends the masked revision to the configured provider.', 'sub')
+      : null,
+    error,
+    box(
+      'line',
+      saveEdit,
+      btn('Cancel', close, 'alt mini'),
+      btn('Export original', () => exportFile(project), 'soft mini'),
+    ),
+  );
+  editor.hidden = true;
+  return el('div', { id: 'source-editor' }, start, editor);
+}
 function source() {
   const original = el('pre', { className: 'source', textContent: S.text });
   const show = (q) => {
@@ -520,6 +621,7 @@ function source() {
         text('Source message', 'label'),
         btn('Copy', () => copy(S.text), 'soft mini', 'copy'),
       ),
+      !inTour() ? editRequest(original) : null,
       original,
       ...S.conflicts.map((w) => text(w, 'warn')),
       inTour()
@@ -687,7 +789,9 @@ function reviewView() {
       : null;
   const open = L.openPoints(S);
   const hidden = S.points.filter((p) => p.status !== 'Confirmed' && !open.includes(p));
-  const next = L.priority(S);
+  const next = (quickIds ??= L.priority(S).map((d) => d.id))
+    .map((id) => S.decisions.find((d) => d.id === id && !d.inactive))
+    .filter(Boolean);
   const responses = L.relevant(S.decisions).filter(
     (d) => d.choice !== null && d.source !== 'Client request',
   );
@@ -697,15 +801,21 @@ function reviewView() {
       () => {
         detail.hidden = !detail.hidden;
         toggle.setAttribute('aria-expanded', !detail.hidden);
-        if (!detail.hidden) detail.querySelector('select').focus();
+        if (detail.hidden) expanded.delete(d.id);
+        else {
+          expanded.add(d.id);
+          detail.querySelector('select').focus({ preventScroll: true });
+        }
       },
       'soft mini',
     );
     toggle.setAttribute('aria-expanded', 'false');
     const detail = box('quick-answer', answerSelect(d, true), quote(d.quote));
-    detail.hidden = true;
-    return box(
-      'reason-wrap',
+    detail.hidden = !expanded.has(d.id);
+    toggle.setAttribute('aria-expanded', !detail.hidden);
+    return el(
+      'div',
+      { className: 'reason-wrap', id: 'quick-' + d.id },
       box(
         'reason-row',
         box('step-number', String(i + 1)),
@@ -805,6 +915,16 @@ function reviewView() {
               btn('Copy questions', () => copy(L.edited(S, 'questions')), 'alt mini', 'copy'),
             ),
             ...next.map(answer),
+            next.some((d) => d.choice !== null) && L.priority(S).some((d) => !quickIds.includes(d.id))
+              ? btn(
+                  'Next questions',
+                  () => {
+                    quickIds = null;
+                    review();
+                  },
+                  'alt mini',
+                )
+              : null,
             btn('Prepare client message', () => go('Ask'), true, 'chat'),
           )
         : null,
@@ -819,25 +939,92 @@ function reviewView() {
   );
 }
 function answerSelect(d, quick = false) {
-  return select(
+  const key = (quick ? 'quick-' : 'question-') + d.id;
+  const saved = d.choice != null && d.customIndex === d.choice;
+  const input = field(
+    'Other answer · ' + d.q,
+    el('textarea', {
+      rows: 2,
+      maxLength: 240,
+      placeholder: 'Write your answer',
+      value: drafts.get(key) ?? (saved ? d.o[d.choice][0] : ''),
+      oninput: (e) => drafts.set(key, e.target.value),
+    }),
+  );
+  const custom = box(
+    'custom-answer',
+    input,
+    btn('Save answer', () => commit('other'), 'alt mini'),
+  );
+  custom.hidden = !saved && !drafts.has(key);
+  const sel = select(
     quick ? 'Quick answer · ' + d.q : d.q,
-    [['', 'To be confirmed'], ...L.allowed(d).map((i) => [i, d.o[i][0]])],
-    d.choice,
+    [
+      ['', 'To be confirmed'],
+      ...L.allowed(d)
+        .filter((i) => i !== d.customIndex)
+        .map((i) => [i, d.o[i][0]]),
+      ['other', 'Other · write your answer'],
+    ],
+    custom.hidden ? d.choice : 'other',
     (x) => {
-      d.choice = x === '' ? null : Number(x);
-      d.source = x === '' ? '' : 'Team decision';
-      const linked = S.points.find((p) => p.link === d.id);
-      if (linked && d.id.startsWith('opt_')) linked.status = 'Unclear';
-      if (d.suggested && x !== '') d.approved = true;
-      d.status = x === '' ? (d.quote ? 'Unclear' : 'Missing') : 'Confirmed';
-      L.recalculate(d);
-      redraw();
+      if (x === 'other') {
+        custom.hidden = false;
+        drafts.set(key, input.value);
+        input.focus({ preventScroll: true });
+        return;
+      }
+      commit(x);
     },
   );
+  function commit(x) {
+    if (x === 'other') {
+      const value = input.value.trim();
+      if (!value) {
+        input.focus({ preventScroll: true });
+        return msg('Write an answer first.');
+      }
+      const copy = structuredClone(d);
+      if (copy.suggested) copy.approved = true;
+      if (
+        copy.customIndex === copy.o.length - 1 &&
+        copy.customIndex >= 0 &&
+        copy.o[copy.customIndex][0] !== value
+      ) {
+        copy.o.pop();
+        copy.unpriced = copy.unpriced?.filter((i) => i !== copy.customIndex);
+        copy.customIndex = null;
+      }
+      const count = copy.o.length;
+      if (!L.applyReply([copy], L.replyCode({ [copy.id]: '~' + value })))
+        return msg('Check this decision first.');
+      if (copy.o.length > count) copy.customIndex = copy.choice;
+      Object.assign(d, copy);
+    } else d.choice = x === '' ? null : Number(x);
+    if (d.customIndex != null && d.customIndex === d.o.length - 1 && d.choice !== d.customIndex) {
+      d.o.pop();
+      d.unpriced = d.unpriced?.filter((i) => i !== d.customIndex);
+      delete d.customIndex;
+    }
+    drafts.delete('quick-' + d.id);
+    drafts.delete('question-' + d.id);
+    d.source = x === '' ? '' : 'Team decision';
+    const linked = S.points.find((p) => p.link === d.id);
+    if (linked && d.id.startsWith('opt_')) linked.status = 'Unclear';
+    if (d.suggested && x !== '') d.approved = true;
+    d.status = x === '' ? (d.quote ? 'Unclear' : 'Missing') : 'Confirmed';
+    L.recalculate(d);
+    inPlace(key, redraw);
+  }
+  return box('inline-choice', sel, custom);
 }
 function decisionRows(quote) {
-  return [...L.ranked(S.decisions), ...L.relevant(S.decisions).filter((d) => d.choice !== null)].map(
-    (d) => {
+  const rows = [...L.ranked(S.decisions), ...L.relevant(S.decisions).filter((d) => d.choice !== null)];
+  decisionIds = [...new Set([...(decisionIds || []), ...rows.map((d) => d.id)])];
+  return decisionIds
+    .map((id) => rows.find((d) => d.id === id))
+    .filter(Boolean)
+    .map((d) => {
       const choice = answerSelect(d);
       const estimates = L.allowed(d).map((i) =>
         el(
@@ -904,8 +1091,7 @@ function decisionRows(quote) {
         ),
         T.me && !inTour() ? X.discuss(S, d, { el, btn, msg }) : null,
       );
-    },
-  );
+    });
 }
 function compareView() {
   const totals = L.totals(S);
@@ -1516,7 +1702,7 @@ function cards(data, submit) {
       text('Question ' + (index + 1) + ' of ' + data.length, 'eyebrow'),
       h(d.q),
       box('fork', ...bs),
-      other,
+      el('label', {}, 'Other · write your answer', other),
     );
   });
   const send = btn(submit ? 'Send my answers' : 'Make my reply code', async () => {

@@ -89,12 +89,17 @@ export async function flush(id) {
 export const conflict = (id) => conflicts.get(id);
 export async function remove(id) {
   if (me) {
-    await flush(id);
+    if (!(await flush(id))) throw Error('Resolve the failed save before deleting.');
     await req('/api/projects/' + id, null, 'DELETE');
   }
+  const prior = cache;
   cache = cache.filter((x) => x.id !== id);
   conflicts.delete(id);
-  if (!me) persist();
+  if (!me)
+    persist(() => {
+      cache = prior;
+      throw Error('Could not delete from browser storage.');
+    });
 }
 
 export function download(name, text, type = 'text/plain') {
